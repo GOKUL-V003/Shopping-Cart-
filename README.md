@@ -1,37 +1,56 @@
 # 🛒 Shopping Cart Application
 
-[![Python Version](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
-[![UI](https://img.shields.io/badge/UI-Gradio-orange.svg)](https://www.gradio.app/)
+[![Deploy to GitHub Pages](https://github.com/GOKUL-V003/Shopping-Cart-/actions/workflows/deploy.yml/badge.svg)](https://github.com/GOKUL-V003/Shopping-Cart-/actions/workflows/deploy.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-success.svg?style=flat&logo=github)](https://gokul-v003.github.io/Shopping-Cart-/)
+[![Python Version](https://img.shields.io/badge/Python-3.8%2B-blue.svg?logo=python)](https://www.python.org/)
+[![UI](https://img.shields.io/badge/UI-Gradio%20%26%20Web-orange.svg)](https://gokul-v003.github.io/Shopping-Cart-/)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](#license)
 
-A lightweight, user-friendly shopping cart and billing application tailored for rural and small-scale shops. It offers both an interactive Command-Line Interface (CLI) and a clean web-based graphical user interface (GUI) powered by **Gradio**.
+> **🚀 Live Web Application**: **[https://gokul-v003.github.io/Shopping-Cart-/](https://gokul-v003.github.io/Shopping-Cart-/)**
+
+A lightweight, user-friendly shopping cart and Point-of-Sale (POS) billing application tailored for rural and small-scale shops. It features a responsive web application hosted on **GitHub Pages**, along with the original interactive Python & Gradio script (`mini_project.py`).
 
 ---
 
 ## 📌 Overview
 
-Small retail stores and rural shopkeepers often require a hassle-free, lightweight solution to manage customer carts and compute bills without complex, expensive point-of-sale (POS) systems. 
+Small retail stores and rural shopkeepers often require a hassle-free, lightweight solution to manage customer carts and compute bills without complex, expensive POS systems. 
 
 This project provides:
 - **Zero-clutter product catalog**: Quick item selection with predefined pricing in INR (₹).
-- **Flexible interfaces**: Both terminal/CLI mode for rapid input and a Gradio web UI for mouse/touch-friendly operation.
-- **Smart payment calculation**: Built-in payment gateway abstraction supporting UPI (with 10% cashback discount) and Card payments.
+- **Flexible interfaces**: Both a high-contrast web app for mobile/desktop browsers and a terminal/CLI Python mode.
+- **Smart payment calculation**: Built-in payment gateway abstraction supporting **UPI (with 10% instant cashback discount)**, **Card payments**, and **Cash with change calculator**.
+- **Printable customer receipts**: Instant invoice generation formatted for small shop billing.
+
+---
+
+## 🌐 Live Web Demo
+
+You can try the live shopping cart interface directly in your browser without installing anything:
+👉 **[Open Live Demo on GitHub Pages](https://gokul-v003.github.io/Shopping-Cart-/)**
+
+### Web App Highlights
+- 📱 **Mobile & Tablet Friendly**: Designed for shop owners on smartphones or tablets.
+- ⚡ **Instant UPI QR & Cashback**: Visual QR code preview with automatic 10% discount deduction.
+- 💵 **Cash Calculator**: Enter customer cash and instantly calculate change to return.
+- 🖨️ **Printable Invoices**: Single-click printing (`Ctrl+P` / Print button) with clean tabular layout.
+- 🔊 **Sound Feedback & Dark Mode**: Subtle audio cues and easy light/dark theme toggling.
 
 ---
 
 ## ✨ Features
 
 - **Dual-Mode Operation**:
-  - **Terminal / CLI**: Quick numeric menu-driven cart billing.
-  - **Web GUI (Gradio)**: Visual dropdowns, quantity inputs, real-time cart summary, and instant payment breakdown.
-- **Object-Oriented Payment Gateways**:
-  - `PaymentGateway` base class.
+  - **Live Web GUI**: Dynamic catalog, search bar, category tabs, cart slide-over drawer, and instant receipt generator.
+  - **Terminal / CLI**: Quick numeric menu-driven cart billing for terminal environments.
+- **Object-Oriented Payment Architecture**:
+  - `PaymentGateway`: Base class for payment handling.
   - `UPI`: Applies an automatic **10% cashback discount** to incentivize digital payments.
-  - `Card`: Processes standard card payments.
+  - `Card`: Standard electronic card payment processing.
+  - `Cash`: Cash calculator computing change due to customers.
 - **Dynamic Cart Tracking**:
   - Real-time subtotal and cumulative total calculation.
   - Itemized cart receipts showing quantity and per-item pricing.
-- **Minimal Dependencies**: Runs seamlessly on standard Python environments with only `gradio` needed for the web UI.
 
 ---
 
@@ -39,71 +58,49 @@ This project provides:
 
 The system comes preloaded with standard computer & electronics accessories:
 
-| Item ID | Product Name | Price (₹) |
-| :---: | :--- | :---: |
-| 1 | Laptop | ₹50,000 |
-| 2 | Mobile | ₹20,000 |
-| 3 | Headphones | ₹2,000 |
-| 4 | Keyboard | ₹1,500 |
-| 5 | Mouse | ₹500 |
-| 6 | Monitor | ₹12,000 |
-| 7 | USB Drive | ₹800 |
-| 8 | Charger | ₹1,000 |
-| 9 | Webcam | ₹2,500 |
-| 10 | Speaker | ₹3,000 |
+| Item ID | Product Name | Category | Price (₹) | UPI Cashback Price (10% Off) |
+| :---: | :--- | :--- | :---: | :---: |
+| 1 | Laptop | Computers | ₹50,000 | **₹45,000** |
+| 2 | Mobile | Computers | ₹20,000 | **₹18,000** |
+| 3 | Headphones | Audio & Video | ₹2,000 | **₹1,800** |
+| 4 | Keyboard | Peripherals | ₹1,500 | **₹1,350** |
+| 5 | Mouse | Peripherals | ₹500 | **₹450** |
+| 6 | Monitor | Computers | ₹12,000 | **₹10,800** |
+| 7 | USB Drive | Accessories | ₹800 | **₹720** |
+| 8 | Charger | Accessories | ₹1,000 | **₹900** |
+| 9 | Webcam | Audio & Video | ₹2,500 | **₹2,250** |
+| 10 | Speaker | Audio & Video | ₹3,000 | **₹2,700** |
 
 ---
 
-## 🚀 Getting Started
+## 💻 Running the Python Version Locally
 
-### Prerequisites
+If you wish to run the original Python Colab / Gradio application:
 
-- **Python 3.8+** installed on your system.
-- Git (optional, for cloning).
+### 1. Clone the repository
+```bash
+git clone https://github.com/GOKUL-V003/Shopping-Cart-.git
+cd Shopping-Cart-
+```
 
-### Installation
+### 2. Install dependencies
+```bash
+pip install gradio
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/GOKUL-V003/Shopping-Cart-.git
-   cd Shopping-Cart-
-   ```
-
-2. **Install required dependencies:**
-   ```bash
-   pip install gradio
-   ```
-
----
-
-## 💻 Usage
-
-Run the Python script directly from your terminal:
-
+### 3. Run the script
 ```bash
 python mini_project.py
 ```
 
-### 1. Terminal / CLI Flow
-1. Browse the listed items and their prices in the terminal.
-2. Enter the item number and desired quantity. Repeat until all items are added.
-3. Enter `0` to finish shopping.
-4. Select payment method (`1` for UPI, `2` for Card) to see the final computed amount.
-
-### 2. Gradio Web Interface Flow
-After executing the script, Gradio will launch a local web server (usually at `http://127.0.0.1:7860`).
-
-1. Open the URL in your web browser.
-2. Select an item from the **Select Item** dropdown and specify the **Quantity**.
-3. Click **Add to Cart** to update the cart summary and total price.
-4. Select your **Payment Method** (UPI / Card).
-5. Click **Pay Now** to generate the final receipt and cashback details.
+- **Terminal CLI**: Prompts you for item numbers and quantities, followed by UPI/Card payment selection.
+- **Gradio Web Interface**: Automatically opens at `http://127.0.0.1:7860` with an interactive web UI.
 
 ---
 
 ## 🏗️ Architecture & OOP Design
 
-The project utilizes Object-Oriented Programming (OOP) principles to model payments:
+The project utilizes Object-Oriented Programming (OOP) principles to model payments consistently across both Python and JavaScript:
 
 ```mermaid
 classDiagram
@@ -116,20 +113,25 @@ classDiagram
     class Card {
         +pay(amount) : Standard amount
     }
+    class Cash {
+        +pay(amount, cashGiven) : Change calculated
+    }
 
     PaymentGateway <|-- UPI
     PaymentGateway <|-- Card
+    PaymentGateway <|-- Cash
 ```
 
 ---
 
-## 🔮 Future Improvements
+## ⚙️ Deployment Setup
 
-- [ ] Add item removal / quantity modification in the cart.
-- [ ] Support custom inventory management (add/edit items and prices dynamically).
-- [ ] PDF / Printable bill generation for customers.
-- [ ] Multi-language support (Regional languages for rural shopkeepers).
-- [ ] Database persistence using SQLite.
+This project uses **GitHub Actions** for continuous deployment to **GitHub Pages**:
+- Workflow file: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
+- To enable GitHub Pages on your repository:
+  1. Go to repository **Settings** → **Pages**.
+  2. Under **Build and deployment > Source**, select **GitHub Actions** (or branch `gh-pages` / `main`).
+  3. The website will automatically build and publish to `https://<username>.github.io/<repo>/`.
 
 ---
 

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO & Meta -->
+  <title>Smart Shopping Cart - Rural & Retail POS with UPI Cashback</title>
+  <meta name="description" content="A modern, high-speed shopping cart and point-of-sale application tailored for small retail and rural shops with UPI 10% cashback and instant receipt generation.">
+  <meta name="keywords" content="Shopping Cart, Point of Sale, POS, UPI Cashback, Small Retail, Rural Store, Python Gradio">
+  <meta name="author" content="Gokul V">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Smart Shopping Cart - Rural & Retail POS">
+  <meta property="og:description" content="Modern shopping cart application with automated UPI cashback, card, and cash calculations.">
+  <meta property="og:type" content="website">
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220%22 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛒</text></svg>">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand" id="brand-logo">
+        <div class="brand-icon">🛒</div>
+        <div class="brand-text">
+          <h1>Mini ShopCart <span class="brand-badge">Retail POS</span></h1>
+          <p>Small Scale & Rural Store System</p>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <!-- Python Code Modal Trigger -->
+        <button class="icon-btn" id="btn-view-python" title="View Python Colab Source Code" aria-label="View Python Code">
+          🐍
+        </button>
+
+        <!-- Sound Feedback Toggle -->
+        <button class="icon-btn" id="btn-sound-toggle" title="Toggle Sound Feedback" aria-label="Toggle Sound">
+          🔊
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="icon-btn" id="btn-theme-toggle" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
+          🌓
+        </button>
+
+        <!-- Cart Toggle -->
+        <button class="cart-toggle-btn" id="btn-open-cart" aria-label="Open Shopping Cart">
+          <span>Cart</span>
+          <span class="cart-count-badge" id="cart-counter">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- Hero & Offer Banner -->
+    <section class="hero-section">
+      <div class="hero-banner">
+        <div class="hero-content">
+          <div class="cashback-ribbon">
+            <span>✨ Digital Pay Incentive</span>
+            <span>•</span>
+            <span>Get 10% Instant Cashback via UPI</span>
+          </div>
+          <h2>Fast, Simple Retail Billing for <span>Everyday Stores</span></h2>
+          <p>Select products, manage customer items, calculate discounts, and process payments seamlessly with zero setup overhead.</p>
+        </div>
+
+        <!-- Filter & Search Bar -->
+        <div class="filter-bar">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search-input" placeholder="Search products by name or item number (e.g. Laptop, 1)..." aria-label="Search items">
+          </div>
+
+          <div class="category-tabs" id="category-filter-tabs">
+            <button class="tab-btn active" data-category="all">All Items (10)</button>
+            <button class="tab-btn" data-category="computers">Computers & Screens</button>
+            <button class="tab-btn" data-category="peripherals">Peripherals</button>
+            <button class="tab-btn" data-category="audio-video">Audio & Video</button>
+            <button class="tab-btn" data-category="accessories">Accessories</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog Section -->
+    <section class="catalog-section">
+      <div class="catalog-header">
+        <h3>Available Products</h3>
+        <span class="product-count" id="product-count-label">Showing 10 items</span>
+      </div>
+
+      <div class="product-grid" id="product-catalog-grid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Cart Slide-Over Drawer -->
+  <div class="drawer-backdrop" id="cart-drawer-backdrop"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title">
+    <div class="cart-header">
+      <h3 id="cart-title">Shopping Cart <span id="cart-items-total-badge">(0)</span></h3>
+      <button class="icon-btn" id="btn-close-cart" aria-label="Close Cart">✕</button>
+    </div>
+
+    <!-- Items List -->
+    <div class="cart-items-list" id="cart-items-container">
+      <!-- Injected by app.js -->
+    </div>
+
+    <!-- Cart Footer & Checkout -->
+    <div class="cart-footer">
+      <div class="bill-row">
+        <span>Cart Items:</span>
+        <span id="cart-qty-total">0 items</span>
+      </div>
+      <div class="bill-row">
+        <span>Subtotal:</span>
+        <span id="cart-subtotal">₹0</span>
+      </div>
+      <div class="bill-row cashback-row" id="cart-cashback-preview-row">
+        <span>UPI 10% Cashback Benefit:</span>
+        <span id="cart-cashback-saving">-₹0</span>
+      </div>
+      <div class="bill-row total-row">
+        <span>Total Payable:</span>
+        <span id="cart-grand-total">₹0</span>
+      </div>
+
+      <button class="btn-checkout" id="btn-proceed-checkout" disabled>
+        <span>Proceed to Payment</span>
+        <span>→</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Payment Modal -->
+  <div class="modal-backdrop" id="payment-modal-backdrop">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="payment-modal-title">
+      <div class="modal-header">
+        <h3 id="payment-modal-title">Select Payment Gateway</h3>
+        <button class="icon-btn" id="btn-close-payment" aria-label="Close Payment Modal">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Method Chooser -->
+        <div class="payment-methods-grid">
+          <div class="method-card active" data-method="upi" id="method-tab-upi">
+            <span class="method-badge">10% Off</span>
+            <div class="method-icon">📱</div>
+            <div class="method-name">UPI / QR</div>
+          </div>
+          <div class="method-card" data-method="card" id="method-tab-card">
+            <div class="method-icon">💳</div>
+            <div class="method-name">Card</div>
+          </div>
+          <div class="method-card" data-method="cash" id="method-tab-cash">
+            <div class="method-icon">💵</div>
+            <div class="method-name">Cash</div>
+          </div>
+        </div>
+
+        <!-- Panel 1: UPI Gateway -->
+        <div class="payment-panel active" id="panel-upi">
+          <div class="upi-qr-box">
+            <div class="qr-frame">
+              <!-- Inline QR Code SVG simulation -->
+              <svg width="150" height="150" viewBox="0 0 100 100" fill="currentColor">
+                <!-- Outer Corners -->
+                <rect x="5" y="5" width="28" height="28" fill="#111827" rx="4"/>
+                <rect x="9" y="9" width="20" height="20" fill="#ffffff" rx="2"/>
+                <rect x="13" y="13" width="12" height="12" fill="#111827" rx="1"/>
+
+                <rect x="67" y="5" width="28" height="28" fill="#111827" rx="4"/>
+                <rect x="71" y="9" width="20" height="20" fill="#ffffff" rx="2"/>
+                <rect x="75" y="13" width="12" height="12" fill="#111827" rx="1"/>
+
+                <rect x="5" y="67" width="28" height="28" fill="#111827" rx="4"/>
+                <rect x="9" y="71" width="20" height="20" fill="#ffffff" rx="2"/>
+                <rect x="13" y="75" width="12" height="12" fill="#111827" rx="1"/>
+
+                <!-- QR Pattern blocks -->
+                <rect x="40" y="8" width="6" height="12" fill="#111827"/>
+                <rect x="50" y="5" width="10" height="8" fill="#111827"/>
+                <rect x="42" y="25" width="18" height="6" fill="#111827"/>
+
+                <rect x="10" y="42" width="14" height="6" fill="#111827"/>
+                <rect x="28" y="38" width="8" height="18" fill="#111827"/>
+                <rect x="42" y="40" width="16" height="16" fill="#4f46e5"/>
+                <rect x="65" y="42" width="12" height="8" fill="#111827"/>
+                <rect x="82" y="38" width="10" height="16" fill="#111827"/>
+
+                <rect x="42" y="64" width="8" height="16" fill="#111827"/>
+                <rect x="56" y="68" width="12" height="10" fill="#111827"/>
+                <rect x="74" y="66" width="18" height="6" fill="#111827"/>
+                <rect x="70" y="78" width="10" height="14" fill="#111827"/>
+                <rect x="85" y="86" width="10" height="8" fill="#111827"/>
+              </svg>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Scan with any UPI app (GPay, PhonePe, Paytm)</p>
+            <div class="upi-apps-row">
+              <span class="upi-app-pill">GPay</span>
+              <span class="upi-app-pill">PhonePe</span>
+              <span class="upi-app-pill">Paytm</span>
+              <span class="upi-app-pill">BHIM</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Card Gateway -->
+        <div class="payment-panel" id="panel-card">
+          <div class="card-simulator">
+            <div class="card-sim-chip"></div>
+            <div class="card-sim-number" id="sim-card-number">•••• •••• •••• 4242</div>
+            <div class="card-sim-footer">
+              <span>CUSTOMER CARD</span>
+              <span>12 / 28</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="input-card-number">Card Number</label>
+            <input type="text" id="input-card-number" placeholder="4532 •••• •••• 4242" maxlength="19" value="4532 8901 2345 4242">
+          </div>
+          <div class="card-form-grid">
+            <div class="form-group">
+              <label for="input-card-expiry">Expiry</label>
+              <input type="text" id="input-card-expiry" placeholder="MM/YY" maxlength="5" value="12/28">
+            </div>
+            <div class="form-group">
+              <label for="input-card-cvv">CVV</label>
+              <input type="password" id="input-card-cvv" placeholder="•••" maxlength="3" value="888">
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: Cash Payment -->
+        <div class="payment-panel" id="panel-cash">
+          <div class="cash-box">
+            <div class="form-group">
+              <label for="input-cash-received">Cash Received From Customer (₹)</label>
+              <input type="number" id="input-cash-received" placeholder="e.g. 5000">
+            </div>
+            <div class="cash-calc-row">
+              <span>Change to Return:</span>
+              <strong id="cash-change-due">₹0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Amount Highlight -->
+        <div class="payment-amount-highlight">
+          <div>
+            <div class="pay-label" id="modal-pay-label">Final Amount (with 10% UPI Cashback)</div>
+            <div style="font-size: 0.75rem; color: var(--accent);" id="modal-cashback-note">You save ₹0!</div>
+          </div>
+          <div class="pay-figure" id="modal-payable-amount">₹0</div>
+        </div>
+
+        <button class="btn-confirm-pay" id="btn-submit-payment">
+          Complete Payment & Generate Bill
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable Receipt Modal -->
+  <div class="modal-backdrop" id="receipt-modal-backdrop">
+    <div class="modal-dialog" style="max-width: 420px;">
+      <div class="receipt-paper" id="printable-receipt-area">
+        <div class="receipt-header">
+          <h4>MINI SHOPPING STORE</h4>
+          <p>Small Scale Retail & Rural POS</p>
+          <p id="receipt-timestamp">11 Sep 2026, 02:25 PM</p>
+          <p style="font-size: 0.72rem; color: #6b7280;" id="receipt-invoice-id">INV-849204</p>
+        </div>
+
+        <table class="receipt-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Price</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="receipt-items-rows">
+            <!-- Rendered by app.js -->
+          </tbody>
+        </table>
+
+        <div class="receipt-summary">
+          <div class="receipt-row">
+            <span>Subtotal:</span>
+            <span id="receipt-subtotal-val">₹0</span>
+          </div>
+          <div class="receipt-row" id="receipt-discount-row">
+            <span>Payment Method:</span>
+            <span id="receipt-method-val">UPI (10% Cashback)</span>
+          </div>
+          <div class="receipt-row" id="receipt-savings-row" style="color: #059669; font-weight: 600;">
+            <span>Cashback Saved:</span>
+            <span id="receipt-cashback-val">-₹0</span>
+          </div>
+          <div class="receipt-row bold">
+            <span>Paid Amount:</span>
+            <span id="receipt-final-val">₹0</span>
+          </div>
+        </div>
+
+        <div class="receipt-footer">
+          <p>Thank you for shopping with us!</p>
+          <p>Goods once sold can be exchanged within 7 days.</p>
+        </div>
+
+        <div class="receipt-actions">
+          <button class="btn-print" id="btn-print-bill">🖨️ Print Receipt</button>
+          <button class="btn-close-receipt" id="btn-close-receipt-modal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Python Colab Source Code Modal -->
+  <div class="modal-backdrop" id="python-modal-backdrop">
+    <div class="modal-dialog" style="max-width: 720px;">
+      <div class="modal-header">
+        <h3>🐍 Python mini_project.py Source</h3>
+        <button class="icon-btn" id="btn-close-python-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          This web app is the production deployment of the Google Colab / Python project below, featuring the same product catalog and polymorphic payment architecture:
+        </p>
+        <pre class="code-preview-block"><code id="python-code-display"># -*- coding: utf-8 -*-
+"""mini project - Shopping Cart with Payment Gateway & Gradio UI"""
+
+items = {
+    1: ("Laptop", 50000),
+    2: ("Mobile", 20000),
+    3: ("Headphones", 2000),
+    4: ("Keyboard", 1500),
+    5: ("Mouse", 500),
+    6: ("Monitor", 12000),
+    7: ("USB Drive", 800),
+    8: ("Charger", 1000),
+    9: ("Webcam", 2500),
+    10: ("Speaker", 3000)
+}
+
+class PaymentGateway:
+    def pay(self, amount):
+        return f"Processing payment: {amount}"
+
+class UPI(PaymentGateway):
+    def pay(self, amount):
+        cashback = amount * 0.10
+        final_amount = amount - cashback
+        return f"Payment Method: UPI\n10% Cashback: {cashback}\nFinal Amount: {final_amount}"
+
+class Card(PaymentGateway):
+    def pay(self, amount):
+        return f"Payment Method: Card\nFinal Amount: {amount}"</code></pre>
+        <div style="display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem;">
+          <a href="https://colab.research.google.com/drive/1HChkTwNvNrAGguenuDwrnNenHZ2aHXCu" target="_blank" rel="noopener noreferrer" class="btn-add" style="text-decoration: none;">
+            Open in Google Colab ↗
+          </a>
+          <button class="btn-confirm-pay" id="btn-copy-python" style="width: auto; padding: 0.65rem 1.25rem;">
+            Copy Code
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
